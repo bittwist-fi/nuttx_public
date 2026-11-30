@@ -337,6 +337,10 @@ static inline void rcc_enableahb5(void)
             RCC_AHB5ENR_ETH1TXEN | RCC_AHB5ENR_ETH1RXEN;
 #endif
 
+#ifdef CONFIG_STM32_NPU
+  regval |= RCC_AHB5ENR_NPUEN;
+#endif
+
 #if defined(CONFIG_STM32_OTGHS) && defined(CONFIG_STM32N6_OTGHS_USB2)
   /* USB2 OTG HS core and its embedded high speed PHY */
 

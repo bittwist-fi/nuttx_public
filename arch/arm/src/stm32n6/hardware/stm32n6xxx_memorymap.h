@@ -49,6 +49,17 @@
 #define STM32_AXISRAM_BASE    STM32_SRAM1_BASE
 #define STM32_AXISRAM_SIZE    0x00400000
 
+/* AXISRAM3-6 (4 x 448 KiB), the memory the NPU reaches over its own
+ * interconnect.  AXISRAM1 starts at 0x34064000 and AXISRAM2 at 0x34100000.
+ */
+
+#define STM32_AXISRAM3_BASE   0x34200000
+#define STM32_AXISRAM4_BASE   0x34270000
+#define STM32_AXISRAM5_BASE   0x342e0000
+#define STM32_AXISRAM6_BASE   0x34350000
+#define STM32_AXISRAM_BANK_SIZE 0x00070000
+#define STM32_AXISRAM3_6_SIZE 0x001c0000
+
 /* External Memory **********************************************************/
 
 #define STM32_XSPI1_BANK      0x90000000    /* XSPI1 memory-mapped region */
@@ -200,6 +211,7 @@
 #define STM32_SDMMC2_BASE     0x58026800    /* SDMMC2 (AHB5, Secure) */
 #define STM32_SDMMC1_BASE     0x58027000    /* SDMMC1 (AHB5, Secure) */
 #define STM32_XSPI2_BASE      0x5802A000    /* XSPI2 controller (AHB5, Secure) */
+#define STM32_NPU_BASE        0x580e0000    /* Neural-ART NPU (AHB5, Secure), 128 KiB */
 #define STM32_XSPIM_BASE      0x5802B400    /* XSPIM IO Manager (AHB5, Secure) */
 #define STM32_EMAC_BASE       0x58036000    /* ETH1 MAC (AHB5, Secure) */
 #define STM32_USB1_HS_PHYC_BASE 0x5803FC00  /* USB1 HS PHY controller (Secure) */

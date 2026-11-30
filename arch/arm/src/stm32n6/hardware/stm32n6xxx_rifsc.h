@@ -95,6 +95,7 @@
 #define RIFSC_PERIPH_ETH1           (1 * 32 + 28)
 #define RIFSC_PERIPH_CSI            (2 * 32 + 28)
 #define RIFSC_PERIPH_DCMIPP         (2 * 32 + 29)
+#define RIFSC_PERIPH_NPU            (3 * 32 + 10)
 #define RIFSC_PERIPH_DMA2D          (3 * 32 + 5)
 #define RIFSC_PERIPH_LTDC           (3 * 32 + 6)
 #define RIFSC_PERIPH_LTDCL1         (3 * 32 + 7)

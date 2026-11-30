@@ -47,6 +47,10 @@ if(CONFIG_STM32_DCMIPP)
   list(APPEND SRCS stm32_csi.c stm32_dcmipp.c)
 endif()
 
+if(CONFIG_STM32_NPU)
+  list(APPEND SRCS stm32_npu.c)
+endif()
+
 # Chip-specific RCC
 
 if(CONFIG_STM32_STM32N6XXXX)

@@ -51,3 +51,11 @@ supported.
 
 This kernel driver is independent of the application-level TinyML
 packages under :doc:`/applications/mlearning/index`.
+
+Lower halves
+============
+
+- ``arch/arm/src/stm32n6/stm32_npu.c`` — the Neural-ART NPU of the
+  STM32N6. Its networks are compiled offline and linked into the firmware
+  with their runtime, which the board passes to ``stm32_npu_register()``;
+  ``AIEIOC_LOAD`` selects one by ``id``.

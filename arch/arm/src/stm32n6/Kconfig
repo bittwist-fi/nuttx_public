@@ -203,4 +203,17 @@ config STM32_DCMIPP_ISP_INTERVAL
 
 endmenu # DCMIPP Configuration
 
+config STM32_NPU
+	bool "STM32N6 Neural-ART NPU"
+	default n
+	---help---
+		Enable the Neural-ART NPU: its clock, reset and resource isolation
+		(RIF) setup, and the interrupt lines, through stm32_npu.h.  The
+		NPU registers are programmed by the Neural-ART runtime, which the
+		board links in with its networks.  With AI_ENGINE, the board
+		registers the NPU as an AI engine (stm32_npu_register()) that
+		loads and runs those networks.  The NPU works in AXISRAM3-6
+		(0x34200000 to 0x343bffff), which must not be part of the NuttX
+		heap.
+
 endif # ARCH_CHIP_STM32N6

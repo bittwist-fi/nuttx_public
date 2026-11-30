@@ -91,6 +91,11 @@
 #define STM32_IRQ_CSI             (STM32_IRQ_FIRST + 47)  /* 47:  CSI global interrupt */
 #define STM32_IRQ_DCMIPP          (STM32_IRQ_FIRST + 48)  /* 48:  DCMIPP global interrupt */
 #define STM32_IRQ_PAHB_ERR        (STM32_IRQ_FIRST + 52)  /* 52:  PAHB error interrupt */
+#define STM32_IRQ_NPU0            (STM32_IRQ_FIRST + 53)  /* 53:  NPU interrupt line 0 */
+#define STM32_IRQ_NPU1            (STM32_IRQ_FIRST + 54)  /* 54:  NPU interrupt line 1 */
+#define STM32_IRQ_NPU2            (STM32_IRQ_FIRST + 55)  /* 55:  NPU interrupt line 2 */
+#define STM32_IRQ_NPU3            (STM32_IRQ_FIRST + 56)  /* 56:  NPU interrupt line 3 */
+#define STM32_IRQ_CACHEAXI        (STM32_IRQ_FIRST + 57)  /* 57:  CACHEAXI interrupt */
 #define STM32_IRQ_LTDC_LO         (STM32_IRQ_FIRST + 58)  /* 58:  LTDC low-layer global interrupt */
 #define STM32_IRQ_LTDC_LO_ERR     (STM32_IRQ_FIRST + 59)  /* 59:  LTDC low-layer error interrupt */
 #define STM32_IRQ_DMA2D           (STM32_IRQ_FIRST + 60)  /* 60:  DMA2D global interrupt */

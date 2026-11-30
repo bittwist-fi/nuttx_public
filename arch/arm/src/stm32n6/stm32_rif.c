@@ -115,6 +115,13 @@ void stm32_rifconfig(void)
   rif_setslave_secpriv(RIFSC_PERIPH_CSI);
 #endif
 
+#ifdef CONFIG_STM32_NPU
+  /* The NPU streams tensors and weights to and from Secure AXISRAM */
+
+  rif_setmaster(RIFSC_MASTER_NPU, RIF_MASTER_CID1_SEC_PRIV);
+  rif_setslave_secpriv(RIFSC_PERIPH_NPU);
+#endif
+
 #ifdef CONFIG_STM32_SDMMC1
   /* The SDMMC IDMA reads and writes buffers in Secure AXISRAM */
 
