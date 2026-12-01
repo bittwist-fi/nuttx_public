@@ -740,8 +740,6 @@ static int aie_ioctl(FAR struct file *filep, int cmd, unsigned long arg)
   lower = upper->lower;
   DEBUGASSERT(lower != NULL);
 
-  _info("cmd: %d arg: %lu\n", cmd, arg);
-
   if (_AIEIOCVALID(cmd))
     {
       if (lower->ops->load == NULL || lower->ops->run == NULL)
