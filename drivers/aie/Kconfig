@@ -30,5 +30,16 @@ config AI_ENGINE
 	---help---
 		Upper-half character driver for hardware AI / NPU engines.
 		A board or architecture lower-half must implement struct
-		aie_ops_s and call aie_register(). There is no in-tree
-		lower-half yet. See include/nuttx/aie/ai_engine.h.
+		aie_ops_s and call aie_register(). See
+		include/nuttx/aie/ai_engine.h.
+
+if AI_ENGINE
+
+config AIE_NBUFFERS
+	int "Model buffers per engine"
+	default 4
+	---help---
+		How many buffers an open file can have from AIEIOC_ALLOC at a
+		time, in memory-mapped operation.
+
+endif # AI_ENGINE

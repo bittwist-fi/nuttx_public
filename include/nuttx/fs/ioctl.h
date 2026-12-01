@@ -120,6 +120,7 @@
 #define _SENTIOCBASE    (0x4c00) /* SENT modules ioctl commands */
 #define _RPTUNBASE      (0x5000) /* Remote processor tunneling ioctl commands */
 #define _VIRTIOBASE     (0x5100) /* VirtIO ioctl commands */
+#define _AIEIOCBASE     (0x4d00) /* AI engine ioctl commands */
 #define _WLIOCBASE      (0x8b00) /* Wireless modules ioctl network commands */
 #define _DMABUFBASE     (0x8d00) /* DMA-Buf modules ioctl commands */
 
@@ -901,6 +902,13 @@
 
 #define _DMABUFIOCVALID(c)    (_IOC_TYPE(c)==_DMABUFBASE)
 #define _DMABUFIOC(nr)        _IOC(_DMABUFBASE,nr)
+
+/* AI engine drivers ********************************************************/
+
+/* (see nuttx/include/aie/ai_engine.h */
+
+#define _AIEIOCVALID(c)    (_IOC_TYPE(c)==_AIEIOCBASE)
+#define _AIEIOC(nr)        _IOC(_AIEIOCBASE,nr)
 
 /****************************************************************************
  * Public Type Definitions
