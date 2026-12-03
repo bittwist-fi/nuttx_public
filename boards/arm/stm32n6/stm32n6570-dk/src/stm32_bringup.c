@@ -37,6 +37,7 @@
 #include <nuttx/net/realtek_phy.h>
 #include <nuttx/video/fb.h>
 
+#include "stm32_npu.h"
 #include "stm32_rtc.h"
 #include "stm32n6570-dk.h"
 #include "board_common.h"
@@ -182,6 +183,28 @@ int stm32_bringup(void)
     {
       syslog(LOG_ERR, "ERROR: stm32_camera_initialize() failed: %d\n", ret);
     }
+#endif
+
+#ifdef CONFIG_STM32_NPU
+#  ifdef CONFIG_AI_ENGINE
+  /* Register the Neural-ART NPU as /dev/npu0.  No network runtime is linked
+   * in, so no network can be loaded until a board passes one.
+   */
+
+  ret = stm32_npu_register("/dev/npu0", NULL);
+  if (ret < 0)
+    {
+      syslog(LOG_ERR, "ERROR: stm32_npu_register() failed: %d\n", ret);
+    }
+#  else
+  /* Clock and reset the NPU for a runtime that drives it directly */
+
+  ret = stm32_npu_initialize();
+  if (ret < 0)
+    {
+      syslog(LOG_ERR, "ERROR: stm32_npu_initialize() failed: %d\n", ret);
+    }
+#  endif
 #endif
 
 #ifdef CONFIG_SENSORS_LSM6DS3TRC

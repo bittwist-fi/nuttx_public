@@ -264,6 +264,15 @@ nsh
 NuttShell with the user LEDs, the USER1 button, GPDMA1 and the RTC
 enabled.
 
+npu
+---
+
+The ``nsh`` configuration with the Neural-ART NPU registered as the AI
+engine ``/dev/npu0``, see :doc:`/os/drivers/character/aie`.  No
+network runtime is linked in, so networks cannot be loaded until a board
+passes one to ``stm32_npu_register()``.  The heap ends at 0x34200000, as
+the NPU works in AXISRAM3-6.
+
 netnsh
 ------
 
